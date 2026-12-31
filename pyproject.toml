@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pyfia"
-version = "1.10.0"
+version = "1.10.1"
 description = "High-performance Python library for Forest Inventory and Analysis (FIA) data analysis"
 readme = "README.md"
 authors = [
@@ -59,9 +59,9 @@ keywords = [
 ]
 requires-python = ">=3.11"
 dependencies = [
-    "polars>=1.0.0",
+    "polars>=1.0.0,<2",  # polars 2 collects with an engine that doesn't keep row order (#209)
     "numpy>=1.26.0",
-    "duckdb>=0.9.0",
+    "duckdb>=0.9.0,<2",  # duckdb 2 dropped .pl() on execute() results (#209)
     "pyarrow>=14.0.0",
     "pydantic>=2.0.0",
     "pydantic-settings>=2.0.0",
@@ -90,11 +90,11 @@ all = ["pyfia[spatial,pandas,dev]"]
 pyfia-snapshot = "pyfia.snapshot.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/mihiarc/pyfia"
+Homepage = "https://github.com/lowfloor-data/pyfia"
 Documentation = "https://pyfia.mintlify.app"
-Repository = "https://github.com/mihiarc/pyfia"
-Issues = "https://github.com/mihiarc/pyfia/issues"
-Changelog = "https://github.com/mihiarc/pyfia/blob/main/CHANGELOG.md"
+Repository = "https://github.com/lowfloor-data/pyfia"
+Issues = "https://github.com/lowfloor-data/pyfia/issues"
+Changelog = "https://github.com/lowfloor-data/pyfia/blob/main/CHANGELOG.md"
 
 
 [tool.setuptools]

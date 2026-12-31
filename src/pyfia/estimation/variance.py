@@ -77,6 +77,7 @@ Reference:
 from __future__ import annotations
 
 import inspect
+from typing import cast
 
 import polars as pl
 
@@ -945,7 +946,7 @@ def _calculate_exact_bp_variance(
     )
 
     # Sum across estimation units
-    variance_total = eu_variance["V_EU"].drop_nans().sum()
+    variance_total = cast(float, eu_variance["V_EU"].drop_nans().sum())
     if variance_total is None or variance_total < 0:
         variance_total = 0.0
 
@@ -1004,7 +1005,7 @@ def _calculate_simplified_variance(
         [(pl.col("w_h") ** 2 * pl.col("s2_yh") * pl.col("n_h")).alias("v_h")]
     )
 
-    variance_total = variance_components["v_h"].drop_nans().sum()
+    variance_total = cast(float, variance_components["v_h"].drop_nans().sum())
     if variance_total is None or variance_total < 0:
         variance_total = 0.0
 
@@ -1155,12 +1156,18 @@ def _calculate_exact_bp_ratio_variance(
     )
 
     # Total Y and X using expansion factors
-    total_y = (
-        strata_stats["ybar_h"] * strata_stats["w_h"] * strata_stats["n_h_actual"]
-    ).sum()
-    total_x = (
-        strata_stats["xbar_h"] * strata_stats["w_h"] * strata_stats["n_h_actual"]
-    ).sum()
+    total_y = cast(
+        float,
+        (
+            strata_stats["ybar_h"] * strata_stats["w_h"] * strata_stats["n_h_actual"]
+        ).sum(),
+    )
+    total_x = cast(
+        float,
+        (
+            strata_stats["xbar_h"] * strata_stats["w_h"] * strata_stats["n_h_actual"]
+        ).sum(),
+    )
 
     # n per EU
     eu_totals = strata_stats.group_by(estn_unit_col).agg(
@@ -1236,9 +1243,9 @@ def _calculate_exact_bp_ratio_variance(
     )
 
     # Sum across EUs
-    variance_y = eu_variance["V_y_EU"].drop_nans().sum()
-    variance_x = eu_variance["V_x_EU"].drop_nans().sum()
-    covariance = eu_variance["Cov_EU"].drop_nans().sum()
+    variance_y = cast(float, eu_variance["V_y_EU"].drop_nans().sum())
+    variance_x = cast(float, eu_variance["V_x_EU"].drop_nans().sum())
+    covariance = cast(float, eu_variance["Cov_EU"].drop_nans().sum())
 
     if variance_y is None or variance_y < 0:
         variance_y = 0.0
@@ -1306,15 +1313,21 @@ def _calculate_simplified_ratio_variance(
     )
 
     # Total Y and X
-    total_y = (strata_stats["ybar_h"] * strata_stats["w_h"] * strata_stats["n_h"]).sum()
-    total_x = (strata_stats["xbar_h"] * strata_stats["w_h"] * strata_stats["n_h"]).sum()
+    total_y = cast(
+        float,
+        (strata_stats["ybar_h"] * strata_stats["w_h"] * strata_stats["n_h"]).sum(),
+    )
+    total_x = cast(
+        float,
+        (strata_stats["xbar_h"] * strata_stats["w_h"] * strata_stats["n_h"]).sum(),
+    )
 
     # Variance of Y total (simplified formula)
     strata_with_variance = strata_stats.filter(pl.col("n_h") > 1)
     variance_y_components = strata_with_variance.with_columns(
         [(pl.col("w_h") ** 2 * pl.col("s2_y") * pl.col("n_h")).alias("v_y_h")]
     )
-    variance_y = variance_y_components["v_y_h"].drop_nans().sum()
+    variance_y = cast(float, variance_y_components["v_y_h"].drop_nans().sum())
     if variance_y is None or variance_y < 0:
         variance_y = 0.0
 
@@ -1338,7 +1351,9 @@ def _calculate_simplified_ratio_variance(
                 ).alias("v_ratio_h")
             ]
         )
-        total_ratio_variance = ratio_var_components["v_ratio_h"].drop_nans().sum()
+        total_ratio_variance = cast(
+            float, ratio_var_components["v_ratio_h"].drop_nans().sum()
+        )
         if total_ratio_variance is None or total_ratio_variance < 0:
             total_ratio_variance = 0.0
 

@@ -64,7 +64,7 @@ pyFIA implements design-based estimation following [Bechtold & Patterson (2005)]
 - **Post-stratified estimation** with proper variance calculation
 - **Ratio-of-means estimators** for per-acre values
 - **EVALID-based filtering** for statistically valid estimates
-- **Temporal methods**: TI, annual, SMA, LMA, EMA
+- **Temporal method**: temporally indifferent (TI), EVALIDator's default
 
 ## Installation
 
@@ -94,7 +94,7 @@ Full documentation: [pyfia.mintlify.app](https://pyfia.mintlify.app)
   title = {pyFIA: A Python Library for Forest Inventory Applications},
   author = {Mihiar, Christopher},
   year = {2025},
-  url = {https://github.com/mihiarc/pyfia}
+  url = {https://github.com/lowfloor-data/pyfia}
 }
 ```
 
