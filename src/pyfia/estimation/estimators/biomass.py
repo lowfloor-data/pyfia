@@ -325,8 +325,8 @@ def biomass(
         string to a DuckDB/SQLite file or an existing FIA connection object.
     grp_by : str or list of str, optional
         Column name(s) to group results by. Can be any column from the
-        FIA tables used in the estimation (PLOT, COND, TREE).
-        Condition and plot columns split the area the per-acre values divide
+        TREE and COND tables.
+        Condition columns split the area the per-acre values divide
         by, so each group is per acre of its own land. Tree columns (``SPCD``,
         size classes) don't: each of their rows is per acre of the whole
         domain, so the rows add up to the overall per-acre value.
@@ -389,7 +389,7 @@ def biomass(
         Applied to COND table. Example: "OWNGRPCD == 40 AND FORTYPCD == 161".
 
         The per-acre values divide by the area of the whole domain, so this
-        must name COND (or PLOT) columns only; a TREE-only column raises
+        must name COND columns only; a TREE-only column raises
         ``ValueError`` (use ``tree_domain`` for those). ``tree_domain`` and
         ``tree_type`` select trees, not land, and don't change the area.
     totals : bool, default True
@@ -426,11 +426,6 @@ def biomass(
             Standard error of total carbon estimate
         - **BIO_ACRE_VARIANCE**, **BIO_TOTAL_VARIANCE**, **CARB_ACRE_VARIANCE**, **CARB_TOTAL_VARIANCE** : float (if variance=True)
             Variance of the corresponding estimate (= the matching _SE squared)
-        - **AREA_TOTAL** : float
-            Area (acres) of the domain the per-acre values divide by: every
-            in-domain condition, with or without a tree, with its adjustment
-            factor, as ``area()`` estimates it. ``BIO_ACRE`` times
-            ``AREA_TOTAL`` equals ``BIO_TOTAL``.
         - **N_PLOTS** : int
             Number of FIA plots included in the estimation
         - **N_TREES** : int

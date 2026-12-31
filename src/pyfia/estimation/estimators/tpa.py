@@ -366,8 +366,8 @@ def tpa(
         automatically selects the most recent EXPVOL evaluation with a warning.
     grp_by : str or list of str, optional
         Column name(s) to group results by. Can be any column from the
-        TREE, PLOT, and COND tables.
-        Condition and plot columns split the area the per-acre values divide
+        TREE and COND tables.
+        Condition columns split the area the per-acre values divide
         by, so each group is per acre of its own land. Tree columns (``SPCD``,
         size classes) don't: each of their rows is per acre of the whole
         domain, so the rows add up to the overall per-acre value.
@@ -445,7 +445,7 @@ def tpa(
         - "PHYSCLCD == 31 AND STDSZCD == 1": Xeric sites with large trees
 
         The per-acre values divide by the area of the whole domain, so this
-        must name COND (or PLOT) columns only; a TREE-only column raises
+        must name COND columns only; a TREE-only column raises
         ``ValueError`` (use ``tree_domain`` for those). ``tree_domain`` and
         ``tree_type`` select trees, not land, and don't change the area.
     totals : bool, default False
@@ -492,8 +492,6 @@ def tpa(
             Number of FIA plots in estimate
         - **N_TREES** : int
             Number of individual tree records
-        - **AREA_TOTAL** : float
-            Area (acres) of the domain the per-acre values divide by
 
     Raises
     ------
@@ -575,9 +573,8 @@ def tpa(
     The adjustment factors account for these different sampling intensities.
 
     **Valid Grouping Columns:**
-    The function joins TREE, COND, and PLOT tables, so any column from these
-    tables can be used for grouping. Continuous variables (LAT, LON, ELEV)
-    should not be used for grouping. Some columns may contain NULL values.
+    Any column from the TREE and COND tables can be used for grouping.
+    Continuous variables should not be used for grouping. Some columns may contain NULL values.
 
     **Size Class Definition:**
     When by_size_class=True, trees are grouped into 2-inch diameter classes

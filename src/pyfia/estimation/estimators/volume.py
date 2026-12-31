@@ -332,8 +332,8 @@ def volume(
         string to a DuckDB/SQLite file or an existing FIA connection object.
     grp_by : str or list of str, optional
         Column name(s) to group results by. Can be any column from the
-        TREE, COND, and PLOT tables.
-        Condition and plot columns split the area the per-acre values divide
+        TREE and COND tables.
+        Condition columns split the area the per-acre values divide
         by, so each group is per acre of its own land. Tree columns (``SPCD``,
         size classes) don't: each of their rows is per acre of the whole
         domain, so the rows add up to the overall per-acre value.
@@ -426,7 +426,7 @@ def volume(
         - "SLOPE < 30 AND ASPECT BETWEEN 135 AND 225": Gentle south-facing slopes
 
         The per-acre values divide by the area of the whole domain, so this
-        must name COND (or PLOT) columns only; a TREE-only column raises
+        must name COND columns only; a TREE-only column raises
         ``ValueError`` (use ``tree_domain`` for those). ``tree_domain`` and
         ``tree_type`` select trees, not land, and don't change the area.
     totals : bool, default True
@@ -468,11 +468,6 @@ def volume(
             Number of plots in estimate
         - **N_TREES** : int
             Number of trees in estimate
-        - **AREA_TOTAL** : float
-            Area (acres) of the domain the per-acre values divide by: every
-            in-domain condition, with or without a tree, with its adjustment
-            factor, as ``area()`` estimates it. ``VOLCFNET_ACRE`` times
-            ``AREA_TOTAL`` equals ``VOLCFNET_TOTAL``.
         - **VOLCFNET_TOTAL** : float (if totals=True)
             Total volume expanded to population level
         - **VOLCFNET_TOTAL_SE** : float (if totals=True)
@@ -525,8 +520,8 @@ def volume(
     For explicit control, use db.clip_by_evalid() before calling volume().
 
     **Valid Grouping Columns:**
-    The function joins TREE, COND, and PLOT tables, so any column from these
-    tables can be used for grouping. Not all columns are suitable - continuous
+    Any column from the TREE and COND tables can be used for grouping.
+    Not all columns are suitable - continuous
     variables like DIA should be used with caution or binned first.
 
     **NULL Value Handling:**
