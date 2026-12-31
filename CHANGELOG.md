@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.10.1] - 2026-12-31
+
+New installs of pyFIA work again: 1.10.0 let the installer choose duckdb 2,
+which pyFIA doesn't support yet. Estimates don't change.
+
+### Fixed
+- **A new install failed on its first query** (#209). `pyproject.toml` set no upper limit on duckdb, so `pip install pyfia` installed duckdb 2.0.1, which removed the `.pl()` method that pyFIA calls on every query result. The error blamed missing population tables (`Could not load evaluation tables`). pyFIA now requires `duckdb<2`.
+- **pyFIA now requires `polars<2`.** Polars 2 collects lazy queries with its streaming engine, which doesn't keep row order, so `compute_nsvb_biomass()` and `compute_nsvb_dead_biomass()` return their trees in a different order than they were given. The values are the same, but code that matches them to its input by position would pair them wrongly.
+- The README listed the temporal methods as "TI, annual, SMA, LMA, EMA". pyFIA implements only the temporally indifferent method (TI), which is EVALIDator's default.
+
 ## [1.10.0] - 2026-12-11
 
 The scalar NSVB reference implementation leaves the package, which removes
@@ -431,7 +441,8 @@ versions predate git tagging, so per-patch attribution is approximate.)
 - FIA database abstraction layer
 - Basic data reading capabilities
 
-[Unreleased]: https://github.com/mihiarc/pyfia/compare/v1.10.0...HEAD
+[Unreleased]: https://github.com/lowfloor-data/pyfia/compare/v1.10.1...HEAD
+[1.10.1]: https://github.com/lowfloor-data/pyfia/compare/v1.10.0...v1.10.1
 [1.10.0]: https://github.com/mihiarc/pyfia/compare/v1.9.0...v1.10.0
 [1.9.0]: https://github.com/mihiarc/pyfia/compare/v1.8.0...v1.9.0
 [1.8.0]: https://github.com/mihiarc/pyfia/compare/v1.7.0...v1.8.0
