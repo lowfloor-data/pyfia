@@ -64,7 +64,7 @@ pyFIA implements design-based estimation following [Bechtold & Patterson (2005)]
 - **Post-stratified estimation** with proper variance calculation
 - **Ratio-of-means estimators** for per-acre values
 - **EVALID-based filtering** for statistically valid estimates
-- **Temporal methods**: TI, annual, SMA, LMA, EMA
+- **Temporal method**: temporally indifferent (TI), EVALIDator's default
 
 ## Installation
 
