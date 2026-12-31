@@ -6,6 +6,8 @@ Simple, straightforward implementation without unnecessary abstractions.
 
 from __future__ import annotations
 
+from typing import cast
+
 import polars as pl
 
 from ...core import FIA
@@ -521,7 +523,7 @@ class AreaEstimator(BaseEstimator):
         )
 
         # Step 5: Sum variance components
-        total_variance = variance_components["v_h"].sum()
+        total_variance = cast(float, variance_components["v_h"].sum())
         if total_variance is None or total_variance < 0:
             total_variance = 0.0
 
